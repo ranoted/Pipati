@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Piedra, Papel o Tijera</title>
+  <title>PiPaTi</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#6366f1">
@@ -13,63 +13,127 @@
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <h1>Piedra, Papel <br>o Tijera</h1>
-      <div class="score">
-        <div class="score-card">
-          <span class="label">Tú</span>
-          <span class="value" id="score-you">0</span>
+
+    <!-- ========== MENÚ PRINCIPAL ========== -->
+    <div id="screen-menu" class="screen active">
+      <header class="header-menu">
+        <h1>PiPaTi</h1>
+      </header>
+
+      <div class="menu-content">
+        <button class="btn-menu" id="btn-local">🤖 Jugar vs Máquina</button>
+        <button class="btn-menu" id="btn-online">🌐 Jugar Online</button>
+        <button class="btn-menu" id="btn-ranking">🏆 Ver Ranking</button>
+        <button class="btn-menu btn-danger" id="btn-salir">🚪 Salir</button>
+      </div>
+    </div>
+
+    <!-- ========== PANTALLA ONLINE ========== -->
+    <div id="screen-online" class="screen">
+      <header class="header-menu">
+        <h1>Jugar Online</h1>
+        <button class="btn-back" id="btn-back-menu">←</button>
+      </header>
+
+      <div class="menu-content">
+        <div class="form-group">
+          <label for="nickname">Tu nombre de jugador</label>
+          <input type="text" id="nickname" placeholder="Ej. Ana" maxlength="12">
         </div>
-        <div class="score-card">
-          <span class="label">CPU</span>
-          <span class="value" id="score-cpu">0</span>
+        <button class="btn-menu" id="btn-search-online">🔍 Buscar partida online</button>
+        <div id="online-status" class="status-msg"></div>
+        <p class="hint">⚠️ El modo online requiere el servidor activado (próximamente).</p>
+      </div>
+    </div>
+
+    <!-- ========== PANTALLA RANKING ========== -->
+    <div id="screen-ranking" class="screen">
+      <header class="header-menu">
+        <h1>🏆 Ranking PiPaTi</h1>
+        <button class="btn-back" id="btn-back-ranking">←</button>
+      </header>
+
+      <div class="menu-content">
+        <div class="ranking-wrap">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Jugador</th>
+                <th>Nivel</th>
+                <th>MMR</th>
+                <th>G</th>
+                <th>P</th>
+                <th>E</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body">
+              <!-- filas generadas por JS -->
+            </tbody>
+          </table>
+          <p id="ranking-empty" class="ranking-empty">Aún no hay partidas registradas.</p>
         </div>
       </div>
-    </header>
+    </div>
 
-    <main class="main">
-      <div class="arena">
-        <div class="side player-choice" id="player-choice">
-          <div class="choice-placeholder">?</div>
+    <!-- ========== JUEGO (vs Máquina u Online) ========== -->
+    <div id="screen-game" class="screen">
+      <header class="header">
+        <button class="btn-back" id="btn-back-game">←</button>
+        <h1>PiPaTi</h1>
+        <div class="score">
+          <div class="score-card">
+            <span class="label" id="label-you">Tú</span>
+            <span class="value" id="score-you">0</span>
+          </div>
+          <div class="score-card">
+            <span class="label" id="label-cpu">CPU</span>
+            <span class="value" id="score-cpu">0</span>
+          </div>
         </div>
-        <div class="vs">VS</div>
-        <div class="side cpu-choice" id="cpu-choice">
-          <div class="choice-placeholder">?</div>
+      </header>
+
+      <main class="main">
+        <div class="arena">
+          <div class="side player-choice" id="player-choice">
+            <div class="choice-placeholder">?</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="side cpu-choice" id="cpu-choice">
+            <div class="choice-placeholder">?</div>
+          </div>
         </div>
-      </div>
 
-      <div class="result">
-        <h2 id="result-text">Elige tu jugada</h2>
-        <p id="result-detail"></p>
-      </div>
-
-      <div class="history-section">
-        <button class="btn-toggle" id="btn-toggle-history">Historial ▾</button>
-        <div class="history-list" id="history-list">
-          <div class="history-empty">Aún no hay rondas jugadas</div>
+        <div class="result">
+          <h2 id="result-text">Elige tu jugada</h2>
+          <p id="result-detail"></p>
         </div>
-      </div>
 
-      <div class="controls">
-        <button class="choice-btn" data-choice="piedra">
-          <span class="emoji">🪨</span>
-          <span class="name">Piedra</span>
-        </button>
-        <button class="choice-btn" data-choice="papel">
-          <span class="emoji">📄</span>
-          <span class="name">Papel</span>
-        </button>
-        <button class="choice-btn" data-choice="tijera">
-          <span class="emoji">✂️</span>
-          <span class="name">Tijera</span>
-        </button>
-      </div>
+        <div class="controls">
+          <button class="choice-btn" data-choice="piedra">
+            <span class="emoji">🪨</span>
+            <span class="name">Piedra</span>
+          </button>
+          <button class="choice-btn" data-choice="papel">
+            <span class="emoji">📄</span>
+            <span class="name">Papel</span>
+          </button>
+          <button class="choice-btn" data-choice="tijera">
+            <span class="emoji">✂️</span>
+            <span class="name">Tijera</span>
+          </button>
+        </div>
 
-      <button class="btn-music" id="btn-music">🎵 Música</button>
-      <button class="btn-reset" id="btn-reset">Reiniciar marcador</button>
-    </main>
+        <div class="bottom-buttons">
+          <button class="btn-new-match" id="btn-new-match" style="display: none;">🔄 Nueva partida</button>
+          <button class="btn-reset" id="btn-reset">Reiniciar marcador</button>
+        </div>
+      </main>
+    </div>
+
   </div>
   <canvas id="confetti" class="confetti"></canvas>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

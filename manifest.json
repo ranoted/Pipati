@@ -1,6 +1,6 @@
 {
-  "name": "Piedra, Papel o Tijera",
-  "short_name": "PPT",
+  "name": "PiPaTi",
+  "short_name": "PiPaTi",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
