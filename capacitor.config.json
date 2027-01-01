@@ -1,8 +1,7 @@
 {
   "appId": "com.pipati.app",
   "appName": "PiPaTi",
-  "webDir": ".",
-  "bundledWebRuntime": false,
+  "webDir": "www",
   "android": {
     "buildOptions": {
       "release": {

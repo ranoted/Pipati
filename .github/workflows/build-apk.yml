@@ -20,7 +20,7 @@ jobs:
         run: npm install
 
       - name: Initialize Capacitor
-        run: npx cap init PiPaTi com.pipati.app --web-dir .
+        run: npx cap init PiPaTi com.pipati.app --web-dir www
 
       - name: Add Android platform
         run: npx cap add android
