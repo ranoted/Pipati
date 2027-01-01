@@ -757,7 +757,7 @@ function init() {
     roundCpu = 0;
     matchOver = false;
 
-    const urlServidor = "http://localhost:3001";
+    const urlServidor = "https://ppt-servidor.onrender.com";
     conectarOnline(urlServidor);
     socket.emit('join-matchmaking', { name: playerName });
 
