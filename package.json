@@ -1,0 +1,14 @@
+{
+  "name": "pipati",
+  "version": "1.0.0",
+  "description": "PiPaTi - Piedra Papel Tijera para móvil",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Sitio estático, no hay paso de build'"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
